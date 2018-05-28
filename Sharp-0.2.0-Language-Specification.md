@@ -98,7 +98,7 @@ The following table provides an overview of Sharps’s type system.
 **Category**| |**Description**
 :-----:|:-----:|:-----:
 Native Types| |var: any type of numerical/boolean value
-| Reference Types|Class types|object
+| Reference Types|Class types|object, int, long, short, char, uint, ulong, ushort, uchar
 | | |Unicode strings: string
 | | |User-defined types of the form class C {...}
 | |Interface types|User-defined types of the form interface I {...}

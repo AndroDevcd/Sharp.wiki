@@ -10,13 +10,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9c5d1433-3779-4b40-9ff6-0d263132dc38" name="Default" comment="">
-      <change beforePath="" afterPath="$PROJECT_DIR$/.idea/Sharp.wiki.iml" />
-      <change beforePath="" afterPath="$PROJECT_DIR$/.idea/codeStyles/Project.xml" />
-      <change beforePath="" afterPath="$PROJECT_DIR$/.idea/misc.xml" />
-      <change beforePath="" afterPath="$PROJECT_DIR$/.idea/modules.xml" />
-      <change beforePath="" afterPath="$PROJECT_DIR$/.idea/vcs.xml" />
-      <change beforePath="" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change beforePath="" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-log.txt" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
       <change beforePath="$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md" afterPath="$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md" />
     </list>
     <ignored path="$PROJECT_DIR$/cmake-build-debug/" />
@@ -33,14 +27,14 @@
         <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
           <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
             <state split_layout="SPLIT">
-              <first_editor relative-caret-position="251">
-                <caret line="104" column="0" lean-forward="true" selection-start-line="104" selection-start-column="0" selection-end-line="104" selection-end-column="0" />
+              <first_editor relative-caret-position="167">
+                <caret line="100" column="88" lean-forward="false" selection-start-line="100" selection-start-column="88" selection-end-line="100" selection-end-column="88" />
                 <folding>
-                  <marker date="1527529993333" expanded="true" signature="1681:1790" ph="{...}" />
-                  <marker date="1527529993333" expanded="true" signature="4201:4307" ph="{...}" />
-                  <marker date="1527529993333" expanded="true" signature="4201:4694" ph="{...}" />
-                  <marker date="1527529993333" expanded="true" signature="4339:4484" ph="{...}" />
-                  <marker date="1527529993333" expanded="true" signature="4511:4681" ph="{...}" />
+                  <marker date="1527531897037" expanded="true" signature="1681:1790" ph="{...}" />
+                  <marker date="1527531897037" expanded="true" signature="4201:4307" ph="{...}" />
+                  <marker date="1527531897037" expanded="true" signature="4201:4694" ph="{...}" />
+                  <marker date="1527531897037" expanded="true" signature="4339:4484" ph="{...}" />
+                  <marker date="1527531897037" expanded="true" signature="4511:4681" ph="{...}" />
                 </folding>
               </first_editor>
               <second_editor />
@@ -128,12 +122,20 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1527524897311</updated>
-      <workItem from="1527524900123" duration="5167000" />
+      <workItem from="1527524900123" duration="5861000" />
     </task>
+    <task id="LOCAL-00001" summary="updating wikki">
+      <created>1527530111678</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1527530111678</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="5167000" />
+    <option name="totallyTimeSpent" value="5861000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="-9" y="-9" width="1938" height="1060" extended-state="6" />
@@ -165,6 +167,10 @@
   <component name="VcsContentAnnotationSettings">
     <option name="myLimit" value="2678400000" />
   </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="updating wikki" />
+    <option name="LAST_COMMIT_MESSAGE" value="updating wikki" />
+  </component>
   <component name="XDebuggerManager">
     <breakpoint-manager />
     <watches-manager />
@@ -173,14 +179,14 @@
     <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
       <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
         <state split_layout="SPLIT">
-          <first_editor relative-caret-position="251">
-            <caret line="104" column="0" lean-forward="true" selection-start-line="104" selection-start-column="0" selection-end-line="104" selection-end-column="0" />
+          <first_editor relative-caret-position="167">
+            <caret line="100" column="88" lean-forward="false" selection-start-line="100" selection-start-column="88" selection-end-line="100" selection-end-column="88" />
             <folding>
-              <marker date="1527529993333" expanded="true" signature="1681:1790" ph="{...}" />
-              <marker date="1527529993333" expanded="true" signature="4201:4307" ph="{...}" />
-              <marker date="1527529993333" expanded="true" signature="4201:4694" ph="{...}" />
-              <marker date="1527529993333" expanded="true" signature="4339:4484" ph="{...}" />
-              <marker date="1527529993333" expanded="true" signature="4511:4681" ph="{...}" />
+              <marker date="1527531897037" expanded="true" signature="1681:1790" ph="{...}" />
+              <marker date="1527531897037" expanded="true" signature="4201:4307" ph="{...}" />
+              <marker date="1527531897037" expanded="true" signature="4201:4694" ph="{...}" />
+              <marker date="1527531897037" expanded="true" signature="4339:4484" ph="{...}" />
+              <marker date="1527531897037" expanded="true" signature="4511:4681" ph="{...}" />
             </folding>
           </first_editor>
           <second_editor />
