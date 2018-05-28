@@ -62,7 +62,7 @@ class Stack
         top = new Entry(top, data);
     }
     
-    public pop() : object {
+    public def pop() : object {
         if(top==null) throw new IllegalStateException();
         object result = top.data;
         top = top.next;
