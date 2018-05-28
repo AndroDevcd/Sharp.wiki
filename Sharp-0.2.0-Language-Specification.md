@@ -4,7 +4,7 @@ Sharp is a simple and modern, type-safe object oriented programming language. Sh
 
 Several Sharp features aid in the construction of robust and durable applications: Garbage collection automatically reclaims memory occupied by unused objects; exception handling provides a structured and extensible approach to error detection and recovery; and the type-safe design of the language makes it impossible to read from uninitialized variables, to index arrays beyond their bounds, or to perform unchecked type casts.
 
-Sharp uses an object-oriented primitive "wrapper" type model (int, long, double, char, bool, float, short), which are often called boxed types. These are heap allocated class objects which are passed by reference, and exist in parallel to Sharp's primitive type (var).
+Sharp uses an object-oriented primitive "wrapper" type model (int, long, char, bool, short), which are often called boxed types. These are heap allocated class objects which are passed by reference, and exist in parallel to Sharp's primitive type (var).
 
 This guide describes the essential features of the sharp language. Although later chapters describe rules and exceptions in a detail-oriented and sometimes mathematical manner, this chapter strives for clarity and brevity at the expense of completeness. The intent is to provide the reader with an introduction to the language that will facilitate the writing of early programs and the reading of later chapters.
 
@@ -98,7 +98,7 @@ The following table provides an overview of Sharps’s type system.
 **Category**| |**Description**
 :-----:|:-----:|:-----:
 Native Types| |var: any type of numerical/boolean value
-| Reference Types|Class types|object, int, long, short, char, uint, ulong, ushort, uchar
+| Reference Types|Class types|object, int, long, bool, short, char, uint, ulong, ushort, uchar
 | | |Unicode strings: string
 | | |User-defined types of the form class C {...}
 | |Interface types|User-defined types of the form interface I {...}

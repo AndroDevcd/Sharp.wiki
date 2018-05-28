@@ -27,14 +27,14 @@
         <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
           <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
             <state split_layout="SPLIT">
-              <first_editor relative-caret-position="167">
-                <caret line="100" column="88" lean-forward="false" selection-start-line="100" selection-start-column="88" selection-end-line="100" selection-end-column="88" />
+              <first_editor relative-caret-position="62">
+                <caret line="100" column="55" lean-forward="false" selection-start-line="100" selection-start-column="55" selection-end-line="100" selection-end-column="55" />
                 <folding>
-                  <marker date="1527531897037" expanded="true" signature="1681:1790" ph="{...}" />
-                  <marker date="1527531897037" expanded="true" signature="4201:4307" ph="{...}" />
-                  <marker date="1527531897037" expanded="true" signature="4201:4694" ph="{...}" />
-                  <marker date="1527531897037" expanded="true" signature="4339:4484" ph="{...}" />
-                  <marker date="1527531897037" expanded="true" signature="4511:4681" ph="{...}" />
+                  <marker date="1527532676803" expanded="true" signature="1666:1775" ph="{...}" />
+                  <marker date="1527532676803" expanded="true" signature="4186:4292" ph="{...}" />
+                  <marker date="1527532676803" expanded="true" signature="4186:4683" ph="{...}" />
+                  <marker date="1527532676803" expanded="true" signature="4328:4473" ph="{...}" />
+                  <marker date="1527532676803" expanded="true" signature="4500:4670" ph="{...}" />
                 </folding>
               </first_editor>
               <second_editor />
@@ -122,7 +122,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1527524897311</updated>
-      <workItem from="1527524900123" duration="5861000" />
+      <workItem from="1527524900123" duration="6636000" />
     </task>
     <task id="LOCAL-00001" summary="updating wikki">
       <created>1527530111678</created>
@@ -131,11 +131,25 @@
       <option name="project" value="LOCAL" />
       <updated>1527530111678</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="updating wikki 2">
+      <created>1527531906531</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1527531906531</updated>
+    </task>
+    <task id="LOCAL-00003" summary="updating wikki 3">
+      <created>1527532096012</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1527532096012</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="5861000" />
+    <option name="totallyTimeSpent" value="6636000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="-9" y="-9" width="1938" height="1060" extended-state="6" />
@@ -169,7 +183,9 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="updating wikki" />
-    <option name="LAST_COMMIT_MESSAGE" value="updating wikki" />
+    <MESSAGE value="updating wikki 2" />
+    <MESSAGE value="updating wikki 3" />
+    <option name="LAST_COMMIT_MESSAGE" value="updating wikki 3" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager />
@@ -179,14 +195,14 @@
     <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
       <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
         <state split_layout="SPLIT">
-          <first_editor relative-caret-position="167">
-            <caret line="100" column="88" lean-forward="false" selection-start-line="100" selection-start-column="88" selection-end-line="100" selection-end-column="88" />
+          <first_editor relative-caret-position="62">
+            <caret line="100" column="55" lean-forward="false" selection-start-line="100" selection-start-column="55" selection-end-line="100" selection-end-column="55" />
             <folding>
-              <marker date="1527531897037" expanded="true" signature="1681:1790" ph="{...}" />
-              <marker date="1527531897037" expanded="true" signature="4201:4307" ph="{...}" />
-              <marker date="1527531897037" expanded="true" signature="4201:4694" ph="{...}" />
-              <marker date="1527531897037" expanded="true" signature="4339:4484" ph="{...}" />
-              <marker date="1527531897037" expanded="true" signature="4511:4681" ph="{...}" />
+              <marker date="1527532676803" expanded="true" signature="1666:1775" ph="{...}" />
+              <marker date="1527532676803" expanded="true" signature="4186:4292" ph="{...}" />
+              <marker date="1527532676803" expanded="true" signature="4186:4683" ph="{...}" />
+              <marker date="1527532676803" expanded="true" signature="4328:4473" ph="{...}" />
+              <marker date="1527532676803" expanded="true" signature="4500:4670" ph="{...}" />
             </folding>
           </first_editor>
           <second_editor />
