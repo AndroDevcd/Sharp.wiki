@@ -17,7 +17,7 @@ mod application;
 
 import std;
 
-public class Starter 
+public class Start 
 {
       public static def main(string[] args) : var
       {
