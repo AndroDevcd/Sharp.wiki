@@ -10,9 +10,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9c5d1433-3779-4b40-9ff6-0d263132dc38" name="Default" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md" beforeDir="false" afterPath="$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-log.txt" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-log.txt" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/cmake-build-debug/" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -28,8 +26,8 @@
         <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
           <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
             <state split_layout="SPLIT">
-              <first_editor relative-caret-position="4353">
-                <caret line="498" column="176" selection-start-line="498" selection-start-column="176" selection-end-line="498" selection-end-column="176" />
+              <first_editor relative-caret-position="1038">
+                <caret line="539" column="17" selection-start-line="539" selection-start-column="17" selection-end-line="539" selection-end-column="17" />
               </first_editor>
               <second_editor />
             </state>
@@ -108,7 +106,7 @@
       <option name="presentableId" value="Default" />
       <updated>1527524897311</updated>
       <workItem from="1527524900123" duration="6636000" />
-      <workItem from="1530896933410" duration="2409000" />
+      <workItem from="1530896933410" duration="3768000" />
     </task>
     <task id="LOCAL-00001" summary="updating wikki">
       <created>1527530111678</created>
@@ -131,11 +129,18 @@
       <option name="project" value="LOCAL" />
       <updated>1527532096012</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="updating wikki 4">
+      <created>1530907567039</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1530907567039</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="9045000" />
+    <option name="totallyTimeSpent" value="10404000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="-8" y="-8" width="1936" height="1056" extended-state="6" />
@@ -173,7 +178,8 @@
     <MESSAGE value="updating wikki" />
     <MESSAGE value="updating wikki 2" />
     <MESSAGE value="updating wikki 3" />
-    <option name="LAST_COMMIT_MESSAGE" value="updating wikki 3" />
+    <MESSAGE value="updating wikki 4" />
+    <option name="LAST_COMMIT_MESSAGE" value="updating wikki 4" />
   </component>
   <component name="editorHistoryManager">
     <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
@@ -189,8 +195,8 @@
     <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
       <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
         <state split_layout="SPLIT">
-          <first_editor relative-caret-position="4353">
-            <caret line="498" column="176" selection-start-line="498" selection-start-column="176" selection-end-line="498" selection-end-column="176" />
+          <first_editor relative-caret-position="1038">
+            <caret line="539" column="17" selection-start-line="539" selection-start-column="17" selection-end-line="539" selection-end-column="17" />
           </first_editor>
           <second_editor />
         </state>

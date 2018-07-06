@@ -634,7 +634,7 @@ A reference parameter is used for directly modifying the value pointed to by the
 ```javascript
 mod app;
 
-class Application [
+class Application {
 	static def swap(int x, int y) {
 		int temp = new int(x);  
 		x = y;  
