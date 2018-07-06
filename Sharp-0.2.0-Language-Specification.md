@@ -399,7 +399,7 @@ static def main(string[] args) : var {
 #### Return statement
 
 ```javascript
-static int add(int a, int b) : var {
+static def add(int a, int b) : var {
 	return a + b;
 }
 
@@ -412,11 +412,11 @@ static def main(string[] args) : var {
 #### Throw/Try statement
 
 ```javascript
-static double divide(var x, var y) : var {
+static def divide(var x, var y) : var {
 	if (y == 0) throw new DivideByZeroException();
 	return x / y;
 }
-static void main(string[] args) : var {
+static def main(string[] args) : var {
 	try {
 		if (sizeof(args) != 2) {
 			throw new Exception("Two numbers required");
@@ -441,7 +441,7 @@ static void main(string[] args) : var {
 class Account
 {
 	var balance;
-	public void withdraw(var amount) {
+	public def withdraw(var amount) {
 		lock (self) {
 			if (amount > balance) {
 				throw new Exception("Insufficient funds");
@@ -497,3 +497,172 @@ Triangle t1 = new Triangle(60, 90, 3);
 Triangle t2 = new Triangle(10, 0, 2);
 
 The memory occupied by an object is automatically reclaimed when the object is no longer in use. It is neither necessary nor possible to explicitly deallocate objects in Sharp.
+
+
+### Members
+
+The members of a class are either static members or instance members. Static members belong to classes, and instance members belong to objects (instances of classes).
+
+The following table provides an overview of the kinds of members a class can contain.
+
+| Member       | Description                                                                | 
+|--------------|----------------------------------------------------------------------------| 
+| Constants    | Constant values associated with the class                                  | 
+| Fields       | Variables of the class                                                     | 
+| Methods      | Computations and actions that can be performed by the class                | 
+| Delegates    | Methods enforced by the class to dispatch events to its subscribers        | 
+| Operators    | Conversions and expression operators supported by the class                | 
+| Constructors | Actions required to initialize instances of the class or the class itself  | 
+
+### Accessibility
+
+Each member of a class has an associated accessibility, which controls the regions of program text that are able to access the member. There are three possible forms of accessibility. These are summarized in the following table.
+
+| Accessibility      | Meaning                                                           | 
+|--------------------|-------------------------------------------------------------------| 
+| public             | Access not limited                                                | 
+| protected          | Access limited to this class, classes derived from this class, or classes residing in the same module   | 
+| private            | Access limited to this class                                      | 
+
+### Type parameters
+
+A class definition may specify a set of type parameters by following the class name with angle brackets enclosing a list of type parameter names. The type parameters can the be used in the body of the class declarations to define the members of the class. In the following example, the type parameters of Map are Key and Value:
+
+```javascript
+public class Map<Key, Value> {
+	public Key key;
+	public Value value;
+}
+```
+
+A class type that is declared to take type parameters is called a generic class type. Interface types can also be generic.
+
+When the generic class is used, type arguments must be provided for each of the type parameters:
+
+```javascript
+	def foo() {
+		Map<string, var> map = new Map<string, var>("Audi". 2011);
+		var year = map.value;
+		string model = map.key;
+	}
+```
+
+### Base classes
+
+A class declaration may specify a base class by following the class name and type parameters with `base` and the name of the base class. Omitting a base class specification is the same as deriving from type Object. In the following example, the base class of Audi is Car, and the base class of Car is Object:
+
+```javascript
+public class Car
+{  
+	public var year;
+	public string make, model;
+
+	public Car(var year, string make, string model) {  
+		self->year = year;  
+		self->make = make; 
+		self->model = model; 
+	}  
+}
+
+public class Audi base Car  
+{  
+	public var horsepower;
+
+	public Audi(var hp, var year, string model) {  
+		base->Car(year, "Audi", model);
+		self->horsepower = hp;  
+	}  
+}
+```
+
+A class inherits the members of its base class. Inheritance means that a class implicitly contains all members of its base class, except for the instance and static constructors of the base class. A derived class can add new members to those it inherits, but it cannot remove the definition of an inherited member. In the previous example, Audi inherits the year, make, and model fields from Car, and every Audi instance contains three fields, year, make, and model.
+
+An implicit conversion exists from a class type to any of its base class types. Therefore, a variable of a class type can reference an instance of that class or an instance of any derived class. For example, given the previous class declarations, a variable of type Car can reference either a Car or a Audi:
+
+```javascript
+	Car car = new Car(2018, "Audi", "A7 Quattro");
+	Car car = new Audi(340, 2018, "A7 Quattro");
+```
+
+### Fields
+
+A field is a variable that is associated with a class or with an instance of a class.
+
+A field declared with the static modifier defines a static field. A static field identifies exactly one storage location. No matter how many instances of a class are created, there is only ever one copy of a static field.
+
+A field declared without the static modifier defines an instance field. Every instance of a class contains a separate copy of all the instance fields of that class.
+
+In the following example, each instance of the Color class has a separate copy of the r, g, and b instance fields, but there is only one copy of the Black, White, Red, Green, and Blue static fields:
+
+```javascript
+public class Color  
+{  
+	public static const Color Black = new Color(0, 0, 0);  
+	public static const Color White = new Color(255, 255, 255);  
+	public static const Color Red = new Color(255, 0, 0);  
+	public static const Color Green = new Color(0, 255, 0);  
+	public static const Color Blue = new Color(0, 0, 255);
+
+	private byte r, g, b;
+
+	public Color(byte r, byte g, byte b) {  
+		this.r = r;  
+		this.g = g;  
+		this.b = b;  
+	}  
+}
+```
+
+As shown in the previous example, read-only fields may be declared with a const modifier. Assignment to a readonly field can only occur as part of the field’s declaration.
+
+### Methods
+
+A method is a member that implements a computation or action that can be performed by an object or class. Static methods are accessed through the class. Instance methods are accessed through instances of the class.
+
+Methods have a (possibly empty) list of parameters, which represent values or variable references passed to the method, and a return type, which specifies the type of the value computed and returned by the method. A method’s return type is void if it does not return a value.
+
+Like types, methods may also have a set of type parameters, for which type arguments must be specified when the method is called. Unlike types, the type arguments can often be inferred from the arguments of a method call and need not be explicitly given.
+
+The signature of a method must be unique in the class in which the method is declared. The signature of a method consists of the name of the method, the number of type parameters and the number, modifiers, and types of its parameters. The signature of a method does not include the return type.
+
+Parameters are used to pass values or variable references to methods. The parameters of a method get their actual values from the arguments that are specified when the method is invoked. There are two kinds of parameters: value parameters and reference parameters.
+
+A value parameter is used for input parameter passing. A value parameter corresponds to a local variable that gets its initial value from the argument that was passed for the parameter. Modifications to a value parameter do not affect the argument that was passed for the parameter.
+
+A reference parameter is used for directly modifying the value pointed to by the reference passed. The argument passed for a reference parameter must be of type object, and during execution of the method, the reference parameter represents the same storage location as the argument variable. The following example shows the use of object parameters.
+
+```javascript
+mod app;
+
+class Application [
+	static def swap(int x, int y) {
+		int temp = new int(x);  
+		x = y;  
+		y = temp;
+	}
+		
+	public static def main(string[] args) : var  {
+		int i = 1, j = 2;
+		swap(i, j);
+		System.println("i = " + i + ", j = " + j); // output: i = 1, j = 1
+	}
+}
+
+```
+
+It is important to note that for any value reference passed to a function, if the value of that parameter argument is ever reassigned to a new reference; The old reference to the original object passed into the function is lost and any updates to the new reference will not be reflected on the previous argument as shown below
+
+```javascript
+static def drop(int x) {
+	x = new int();
+	x = 20;
+}
+
+static def print() {
+	int x = 10;
+	drop(x);
+	System.println(x); // outputs: 10
+}
+
+```
+
