@@ -666,3 +666,451 @@ static def print() {
 
 ```
 
+####  Method body and local variables
+
+A method’s body specifies the statements to execute when the method is invoked.
+
+A method body can declare variables that are specific to the invocation of the method. Such variables are called local variables. A local variable declaration specifies a type name, a variable name, and possibly an initial value. The following example declares two local variables both with which hold an initial value of zero.
+
+```javascript
+mod app;
+
+import std;
+
+public class Application {
+	
+	public static def main(string[] args) : var {
+		var i = 9;
+		var j;
+		
+		System.println(j); // output: 0
+		for(; i > 0; i--) {
+			j = i+1;
+			System.println(j);
+		}
+	}
+}
+
+```
+
+Sharp does not require explicit initialization of a local variable in order to be used. As shown above the initial value of j is zero. The compiler knows that you haven't set the value so it does it automatically for you.
+
+A method can use return statements to return control to its caller. In a method returning void, return statements cannot specify an expression. In a method returning non-void, return statements must include an expression that computes the return value.
+
+### Static and instance methods
+
+A method declared with a static modifier is a static method. A static method does not operate on a specific instance and can only directly access static members.
+
+A method declared without a static modifier is an instance method. An instance method operates on a specific instance and can access both static and instance members. The instance on which an instance method was invoked can be explicitly accessed as `self`. It is an error to refer to self in a static method.
+
+The following Counter class has both static and instance members.
+
+```javascript
+class Counter 
+{  
+	static var nextSerialNo;
+	var serialNo;
+
+	public Entity() {  
+		serialNo = nextSerialNo++;  
+	}
+
+	public def getSerialNo() : var {  
+		return serialNo;  
+	}
+
+	public static def getNextSerialNo() : var {  
+		return nextSerialNo;  
+	}
+
+	public static def setNextSerialNo(var value) {  
+		nextSerialNo = value;  
+	}  
+}
+```
+
+Each Counter instance contains a serial number. The Counter constructor (which is like an instance method) initializes the new instance with the next available serial number. Because the constructor is an instance member, it is permitted to access both the serialNo instance field and the nextSerialNo static field.
+
+The getNextSerialNo and setNextSerialNo static methods can access the nextSerialNo static field, but it would be an error for them to directly access the serialNo instance field.
+
+The following example shows the use of the Counter class.
+
+```javascript
+mod app;
+
+import std;
+
+public class Application
+{  
+	public static void Main() {  
+		Counter.setNextSerialNo(1000);
+
+		Counter c1 = new Counter();  
+		Counter c2 = new Counter();
+
+		System.println(c1.getSerialNo());  // Outputs "1000"  
+		System.println(c2.getSerialNo());  // Outputs "1001"  
+		System.println(Counter.getNextSerialNo());  // Outputs "1002"  
+	}  
+}
+```
+
+Note that the setNextSerialNo and getNextSerialNo static methods are invoked on the class whereas the getSerialNo instance method is invoked on instances of the class.
+
+###  Method overloading
+
+Method overloading permits multiple methods in the same class to have the same name as long as they have unique signatures. When compiling an invocation of an overloaded method, the compiler uses overload resolution to determine the specific method to invoke. Overload resolution finds the one method that best matches the arguments or reports an error if no single best match can be found. The following example shows overload resolution in effect. The comment for each invocation in the main method shows which method is actually invoked.
+
+```javascript
+mod app;
+
+import std;
+
+class Application
+{  
+	static def F() {  
+		System.println("F()");  
+	}
+
+	static def F(object x) {  
+		System.println("F(object)");  
+	}
+
+	static def F(int x) {  
+		System.println("F(int)");  
+	}
+
+	static def F(var x) {  
+		System.println("F(double)");  
+	}
+	
+	static def F(var x, var y) {  
+		System.println("F(double, double)");  
+	}
+
+	static def main(string[] args) : var {  
+		int i = 0;
+		F();       // Invokes F()  
+		F(i);      // Invokes F(int)  
+		F(1.0);    // Invokes F(var)  
+		F("abc");  // Invokes F(object)  
+		F(1, 1);   // Invokes F(double, double) 
+	}
+}
+```
+
+### Other function members
+
+Members that contain executable code are collectively known as the function members of a class. The preceding section describes methods, which are the primary kind of function members. This section describes the other kinds of function members supported by Sharp: constructors, delegates, and operators.
+
+The following table shows a generic class called List<T>, which implements a growable list of objects. The class contains several examples of the most common kinds of function members.
+
+```javascript
+mod std;  
+
+interface IListUpdate {
+	public def delegate::changed(List<T> lst); // Delegate
+}
+
+public class List<T>
+{
+	const var defaultCapacity = 4; // Constant
+
+	T[] items; // Fields
+	List<IListUpdate> listeners;
+	var count;
+
+	public List(var capacity) { // Constructor
+		items = new T[capacity];
+	}
+	
+	public List() { 
+	}
+
+	public def add(T item) {  // Methods
+		count++;
+		items = System.copyOf(items, sizeof(items), count);
+		items[count-1] = item;  
+		onChanged();  
+	}
+
+	public def addListener(IListUpdate listener) {
+		if(listeners == null)
+			listeners = new List<IListUpdate>();
+		listeners.add(listener);
+	}
+
+	protected def OnChanged() {  
+		if(listeners == null) return;
+		
+		foreach(IListUpdate listener : listeners.items) {
+			listener.changed(self);  
+		}
+	}
+	
+	static def equals(List<T> a, List<T> b) : var {  
+		if (a == null) return b == null;  
+		if (b == null || a.count != b.count) return false;  
+		for (int i = 0; i < a.count; i++) {  
+			if (!(a.items[i] == b.items[i])) {  
+				return false;  
+			}  
+		}  
+		return true;  
+	}
+	
+	public static def operator ==(List<T> a, List<T> b) : var {  // Operators
+		return equals(a, b);  
+	}
+
+	public static def operator !=(List<T> a, List<T> b) : var {  
+		return !equals(a, b);  
+	}
+}
+```
+
+### Constructors
+
+Sharp only  supports **instance** constructors. An instance constructor is a member that implements the actions required to initialize an instance of a class. Classes with static field and members are initialized by the sharp runtime inside the standard library.
+
+A constructor is declared like a method with no return type and the same name as the containing class.
+
+Instance constructors can be overloaded. For example, the **List\<T\>** class declares two instance constructors, one with no parameters and one that takes a var parameter. Instance constructors are invoked using the new operator. The following statements allocate two List\<string\> instances using each of the constructors of the List class.
+
+```javascript
+List<string> list1 = new List<string>();  
+List<string> list2 = new List<string>(10);
+```
+
+Unlike other members, instance constructors are not inherited, and a class has no instance constructors other than those actually declared in the class. If no instance constructor is supplied for a class, then an empty one with no parameters is automatically provided.
+
+### Delegates
+
+An delegate is a member that enables a class or object to provide notifications. A delegate is declared like a function except that the declaration does not include a method body and the type must be a delegate type by appending ``delegate::`` just after the ``def`` keyword.
+
+Within a class that declares a delegate member, the delegate behaves just like a function. The class that implements the delegate function(i.e. the subscriber) stores a reference to the delegate in the inherited class or interface(i.e. the submitter). If no subscriber is attached to the delegate function, an exception is thrown stating ``std#RuntimeErr (delegate function has no subscribers)``. It is important to note that only a single instance can be attached to a delegate function at once, so in order to use multiple listeners you must implement the design pattern above.
+
+The List\<T\> class declares a list of interfaces with the delegate member called ``changed``, which indicates that a new item has been added to the list. The changed event is raised by the onChanged method, which first checks whether the listener list is null (meaning that no subscribers are present). The notion of raising an event is precisely equivalent to invoking the delegate represented by the event—thus, there are no special language constructs for raising events.
+
+Subscribers react to events through the delegate function being called on that instance. The subscriber to the delegate function is called as if the delegate function was called as apart of the class like any other function. Subscribers are attached and removed by being added or deleted from a list of listeners. The following example attaches a subscriber to the changed event of a List\<string\>.
+
+```javascript
+mod app;
+
+import std;
+
+public class Application : IListUpdate 
+{  
+	static var changeCount;
+
+	public def delegate::changed(List<string> lst) {  
+		changeCount++;  
+	}
+
+	public static def main(string[] args) : var {  
+		List<string> names = new List<string>();  
+		names.add(new Application());  
+		names.Add("Liz");  
+		names.Add("Martha");  
+		names.Add("Beth");  
+		System.println(changeCount);  // Outputs "3"  
+	}  
+}
+```
+
+### Operators
+
+An operator is a member that defines the meaning of applying a particular expression operator to instances of a class. Two kinds of operators can be defined: unary operators and binary operators. All operators must be declared as non-static.
+
+The ``List<T>`` class declares two operators, operator  == and operator  !=, and thus gives new meaning to expressions that apply those operators to List instances. Specifically, the operators define equality of two ``List<T>`` instances as comparing each of the contained objects using their Equals methods. The following example uses the == operator to compare two ``List<int>`` instances.
+
+```javascript
+mod app;
+
+import std;
+
+public class Application
+{  
+	public static void main(string[] args) : var {  
+		List<int> a = new List<int>();  
+		a.Add(1);  
+		a.Add(2);  
+		List<int> b = new List<int>();  
+		b.Add(1);  
+		b.Add(2);  
+		System.println(a == b);  // Outputs "True"  
+		b.Add(3);  
+		System.println(a == b);  // Outputs "False"  
+	}  
+}
+```
+
+The first ``System.println`` outputs 1 because the two lists contain the same number of objects with the same values in the same order. Had ``List<T>`` not defined operator ==, the first ``System.println`` would have output 0 because a and b reference different ``List<int>`` instances.
+
+### Arrays
+
+An array is a data structure that contains a number of variables that are accessed through computed indices. The variables contained in an array, also called the elements of the array, are all of the same type, and this type is called the element type of the array.
+
+Array types are reference types, and the declaration of an array variable simply sets aside space for a reference to an array instance. Actual array instances are created dynamically at run-time using the new operator. The new operation specifies the length of the new array instance, which is then fixed for the lifetime of the instance. The new operator automatically initializes the elements of an array to their default value, which, for example, is zero for all numeric types and null for all reference types.
+
+The following example creates an array of var elements, initializes the array, and prints out the contents of the array.
+
+```javascript
+mod app;
+
+import std;
+
+public class Application
+{  
+	public static void main(string[] args) : var {  
+		var[] a = new var[10];  
+		for (var i = 0; i < sizeof(a); i++) {  
+			a[i] = i * i;  
+		}  
+		for (var i = 0; i < sizeof(a); i++) {  
+			System.println("a[" + i + "] = {" + a[i] + "}");  
+		}  
+	}  
+}
+```
+
+This example creates and operates on a single-dimensional array. Sharp currently does not support multi-dimensional arrays. 
+
+The new operator permits the initial values of the array elements to be specified using an array initializer, which is a list of expressions written between the delimiters `{` and `}`. The following example allocates and initializes an var[] with three elements.
+
+```javascript
+var[] a = new var[] {1, 2, 3};
+```
+
+The previous examples are equivalent to the following
+
+```javascript
+var[] t = new var[3];  
+t[0] = 1;  
+t[1] = 2;  
+t[2] = 3;  
+var[] a = t;
+```
+
+### Interfaces
+
+An interface defines a contract that can be implemented by classes. An interface can contain only delegates. An interface does not provide implementations of the members it. Interfaces simply act as the blueprints for classes to subscribe to delegate functions created within the interface.
+
+Interfaces may employ multiple inheritance. In the following example, the interface IComboBox inherits from both ITextBox and IListBox.
+
+```javascript
+interface IControl  
+{  
+	def paint();  
+}
+
+interface ITextBox: IControl  
+{  
+	def setText(string text);  
+}
+
+interface IListBox: IControl  
+{  
+	def setItems(string[] items);  
+}
+
+interface IComboBox: ITextBox, IListBox {}
+```
+
+Classes can implement multiple interfaces. In the following example, the class EditBox implements both IControl and IDataBound.
+
+```javascript
+interface IDataBound  
+{  
+	def bind(Binder b);  
+}
+
+public class EditBox : IControl, IDataBound  
+{  
+	public def delegate::paint() {...}
+
+	public def delegate::bind(Binder b) {...}  
+}
+```
+
+When a class or struct implements a particular interface, instances of that class or struct can be implicitly converted to that interface type. For example
+
+```javascript
+EditBox editBox = new EditBox();  
+IControl control = editBox;  
+IDataBound dataBound = editBox;
+```
+
+In cases where an instance is not statically known to implement a particular interface, dynamic type casts can be used. For example, the following statements use dynamic type casts to obtain an object’s IControl and IDataBound interface implementations. Because the actual type of the object is EditBox, the casts succeed.
+
+```javascript
+object obj = new EditBox();  
+IControl control = (IControl)obj;  
+IDataBound dataBound = (IDataBound)obj;
+```
+
+### Enums
+
+An enum type is a distinct value type with a set of named constants. The following example declares and uses an enum type named Color with three constant values, Red, Green, and Blue.
+
+```javascript
+mod app;
+
+import std;
+
+enum Color  
+{  
+	Red,  
+	Green,  
+	Blue  
+}
+
+public class Application
+{  
+	static def printColor(Color color) {  
+		switch (color) {  
+			case Color.Red:  
+				System.println("Red");  
+				break;  
+			case Color.Green:  
+				System.println("Green");  
+				break;  
+			case Color.Blue:  
+				System.println("Blue");  
+				break;  
+			default:  
+				System.println("Unknown color");  
+				break;  
+		}  
+	}
+
+	public static def main(string[] args) : var {  
+		Color c = Color.Red;  
+		printColor(c);  
+		printColor(Color.Blue);  
+	}  
+}
+```
+
+Each enum type represents a static refrence to the class `Enum`. In order to assign an enum to a variable it must be explicitly casted to a var.
+
+When an enum member declaration does not explicitly specify a value, the member is given the value zero (if it is the first member in the enum type) or the value of the textually preceding enum member plus one.
+
+Enum values can be converted to integral values and vice versa using type casts. For example
+
+```javascript
+var i = (var)Color.Blue;  // int i = 2;  
+```
+
+Considering that enums are static references to the type class `Enum` any enum declared must be assigned to it respective value otherwise its default value will be null as shown below
+
+```javascript
+Color c;
+
+try {
+	System.println(c); // NullptrException
+} catch(NullptrException e) {}
+
+c = Color.Red;
+System.println(c); // outputs: Red
+```

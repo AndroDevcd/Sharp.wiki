@@ -10,7 +10,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9c5d1433-3779-4b40-9ff6-0d263132dc38" name="Default" comment="">
-      <change beforePath="$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md" beforeDir="false" afterPath="$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
+      <change beforePath="$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md" afterPath="$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md" />
+      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-log.txt" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-log.txt" />
     </list>
     <ignored path="$PROJECT_DIR$/cmake-build-debug/" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -26,8 +28,50 @@
         <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
           <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
             <state split_layout="SPLIT">
-              <first_editor relative-caret-position="1038">
-                <caret line="539" column="17" selection-start-line="539" selection-start-column="17" selection-end-line="539" selection-end-column="17" />
+              <first_editor relative-caret-position="7146">
+                <caret line="1116" column="0" lean-forward="true" selection-start-line="1116" selection-start-column="0" selection-end-line="1116" selection-end-column="0" />
+                <folding>
+                  <marker date="1530931593831" expanded="true" signature="11649:11783" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="19788:19832" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="19914:20091" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="19927:19970" ph="..." />
+                  <marker date="1530931593831" expanded="true" signature="19992:20029" ph="..." />
+                  <marker date="1530931593831" expanded="true" signature="20051:20088" ph="..." />
+                  <marker date="1530931593831" expanded="true" signature="20206:20244" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="20251:20298" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="20430:20468" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="20580:20645" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="20796:20827" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="20950:20975" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="21083:21164" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="21301:21373" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="21981:22034" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="22157:22190" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="22200:22235" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="22303:22477" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="22368:22474" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="22395:22448" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="22676:22781" ph="/*...*/" />
+                  <marker date="1530931593831" expanded="true" signature="23878:23997" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="26738:26755" ph="{&quot;public&quot;: Key...}" />
+                  <marker date="1530931593831" expanded="true" signature="27032:27147" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="27512:27687" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="27722:27867" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="27796:27863" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="29486:29899" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="32083:32170" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="32701:32729" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="32750:32811" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="36650:36768" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="36670:36703" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="36791:36827" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="36850:36889" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="36920:36967" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="47419:47450" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="47477:47811" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="47538:47806" ph="{...}" />
+                  <marker date="1530931593831" expanded="true" signature="48672:48715" ph="{...}" />
+                </folding>
               </first_editor>
               <second_editor />
             </state>
@@ -56,16 +100,25 @@
     <packageJsonPaths />
   </component>
   <component name="ProjectFrameBounds" extendedState="6">
-    <option name="x" value="-8" />
+    <option name="x" value="301" />
     <option name="width" value="976" />
     <option name="height" value="1050" />
   </component>
   <component name="ProjectView">
-    <navigator proportions="" version="1">
+    <navigator currentView="ProjectPane" proportions="" version="1">
+      <flattenPackages />
+      <showMembers />
+      <showModules />
+      <showLibraryContents />
+      <hideEmptyPackages />
+      <abbreviatePackageNames />
+      <autoscrollToSource />
+      <autoscrollFromSource />
+      <sortByType />
+      <manualOrder />
       <foldersAlwaysOnTop value="true" />
     </navigator>
     <panes>
-      <pane id="Scope" />
       <pane id="ProjectPane">
         <subPane>
           <expand>
@@ -81,7 +134,7 @@
   </component>
   <component name="PropertiesComponent">
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../Sharp" />
   </component>
   <component name="RunDashboard">
     <option name="ruleStates">
@@ -95,6 +148,9 @@
       </list>
     </option>
   </component>
+  <component name="ShelveChangesManager" show_recycled="false">
+    <option name="remove_strategy" value="false" />
+  </component>
   <component name="SvnConfiguration">
     <configuration />
   </component>
@@ -107,6 +163,7 @@
       <updated>1527524897311</updated>
       <workItem from="1527524900123" duration="6636000" />
       <workItem from="1530896933410" duration="3768000" />
+      <workItem from="1530920211428" duration="1319000" />
     </task>
     <task id="LOCAL-00001" summary="updating wikki">
       <created>1527530111678</created>
@@ -140,32 +197,33 @@
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="10404000" />
+    <option name="totallyTimeSpent" value="11723000" />
   </component>
   <component name="ToolWindowManager">
-    <frame x="-8" y="-8" width="1936" height="1056" extended-state="6" />
+    <frame x="-9" y="-9" width="1938" height="1060" extended-state="6" />
     <editor active="true" />
     <layout>
-      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.23234984" />
-      <window_info anchor="bottom" id="TODO" order="6" weight="0.3299285" />
-      <window_info anchor="bottom" id="Tool Output" order="7" sideWeight="0.49578503" weight="0.32977587" />
-      <window_info anchor="bottom" id="CMake" order="11" weight="0.32960895" />
-      <window_info anchor="bottom" id="Event Log" order="8" side_tool="true" />
-      <window_info anchor="bottom" id="ANTLR Preview" order="12" sideWeight="0.49789253" weight="0.32977587" />
-      <window_info anchor="bottom" id="Version Control" order="9" weight="0.32960895" />
-      <window_info anchor="bottom" id="Run" order="2" weight="0.31460676" />
-      <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
-      <window_info anchor="bottom" id="Terminal" order="10" />
-      <window_info id="Favorites" order="2" side_tool="true" />
-      <window_info anchor="bottom" id="Debug" order="3" weight="0.39938712" />
-      <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />
-      <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
-      <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
-      <window_info anchor="right" id="Commander" order="0" weight="0.4" />
-      <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
-      <window_info anchor="bottom" id="Message" order="0" />
-      <window_info anchor="bottom" id="Find" order="1" weight="0.31460676" />
-      <window_info anchor="bottom" id="Messages" order="7" weight="0.32890704" />
+      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.2321523" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
+      <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.3299285" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
+      <window_info id="CMake" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32945284" sideWeight="0.5" order="11" side_tool="false" content_ui="tabs" />
+      <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="8" side_tool="true" content_ui="tabs" />
+      <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.31460676" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
+      <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32960895" sideWeight="0.5" order="9" side_tool="false" content_ui="tabs" />
+      <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="true" content_ui="tabs" />
+      <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="10" side_tool="false" content_ui="tabs" />
+      <window_info id="Debug" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.39938712" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
+      <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="true" content_ui="tabs" />
+      <window_info id="Cvs" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="4" side_tool="false" content_ui="tabs" />
+      <window_info id="Tool Output" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32977587" sideWeight="0.49578503" order="7" side_tool="false" content_ui="tabs" />
+      <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32890704" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
+      <window_info id="Message" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
+      <window_info id="Commander" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
+      <window_info id="Inspection" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="5" side_tool="false" content_ui="tabs" />
+      <window_info id="Hierarchy" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="2" side_tool="false" content_ui="combo" />
+      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.31460676" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+      <window_info id="ANTLR Preview" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32977587" sideWeight="0.49789253" order="12" side_tool="false" content_ui="tabs" />
+      <window_info id="Ant Build" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+      <window_info id="Data View" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
     </layout>
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -181,7 +239,63 @@
     <MESSAGE value="updating wikki 4" />
     <option name="LAST_COMMIT_MESSAGE" value="updating wikki 4" />
   </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager />
+    <watches-manager />
+  </component>
   <component name="editorHistoryManager">
+    <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
+      <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
+        <state split_layout="SPLIT">
+          <first_editor relative-caret-position="0">
+            <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+            <folding>
+              <marker date="1530931593831" expanded="true" signature="11649:11783" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="19788:19832" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="19914:20091" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="19927:19970" ph="..." />
+              <marker date="1530931593831" expanded="true" signature="19992:20029" ph="..." />
+              <marker date="1530931593831" expanded="true" signature="20051:20088" ph="..." />
+              <marker date="1530931593831" expanded="true" signature="20206:20244" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="20251:20298" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="20430:20468" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="20580:20645" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="20796:20827" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="20950:20975" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="21083:21164" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="21301:21373" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="21981:22034" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22157:22190" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22200:22235" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22303:22477" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22368:22474" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22395:22448" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22676:22781" ph="/*...*/" />
+              <marker date="1530931593831" expanded="true" signature="23878:23997" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="26738:26755" ph="{&quot;public&quot;: Key...}" />
+              <marker date="1530931593831" expanded="true" signature="27032:27147" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="27512:27687" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="27722:27867" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="27796:27863" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="29486:29899" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="32083:32170" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="32701:32729" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="32750:32811" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="36650:36768" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="36670:36703" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="36791:36827" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="36850:36889" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="36920:36967" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="47419:47450" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="47477:47811" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="47538:47806" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="48672:48715" ph="{...}" />
+            </folding>
+          </first_editor>
+          <second_editor />
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
       <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
         <state split_layout="SPLIT">
@@ -195,8 +309,50 @@
     <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
       <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
         <state split_layout="SPLIT">
-          <first_editor relative-caret-position="1038">
-            <caret line="539" column="17" selection-start-line="539" selection-start-column="17" selection-end-line="539" selection-end-column="17" />
+          <first_editor relative-caret-position="7146">
+            <caret line="1116" column="0" lean-forward="true" selection-start-line="1116" selection-start-column="0" selection-end-line="1116" selection-end-column="0" />
+            <folding>
+              <marker date="1530931593831" expanded="true" signature="11649:11783" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="19788:19832" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="19914:20091" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="19927:19970" ph="..." />
+              <marker date="1530931593831" expanded="true" signature="19992:20029" ph="..." />
+              <marker date="1530931593831" expanded="true" signature="20051:20088" ph="..." />
+              <marker date="1530931593831" expanded="true" signature="20206:20244" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="20251:20298" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="20430:20468" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="20580:20645" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="20796:20827" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="20950:20975" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="21083:21164" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="21301:21373" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="21981:22034" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22157:22190" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22200:22235" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22303:22477" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22368:22474" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22395:22448" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="22676:22781" ph="/*...*/" />
+              <marker date="1530931593831" expanded="true" signature="23878:23997" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="26738:26755" ph="{&quot;public&quot;: Key...}" />
+              <marker date="1530931593831" expanded="true" signature="27032:27147" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="27512:27687" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="27722:27867" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="27796:27863" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="29486:29899" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="32083:32170" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="32701:32729" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="32750:32811" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="36650:36768" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="36670:36703" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="36791:36827" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="36850:36889" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="36920:36967" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="47419:47450" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="47477:47811" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="47538:47806" ph="{...}" />
+              <marker date="1530931593831" expanded="true" signature="48672:48715" ph="{...}" />
+            </folding>
           </first_editor>
           <second_editor />
         </state>
