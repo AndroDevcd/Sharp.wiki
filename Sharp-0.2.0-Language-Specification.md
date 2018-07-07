@@ -606,9 +606,9 @@ public class Color
 	private byte r, g, b;
 
 	public Color(byte r, byte g, byte b) {  
-		this.r = r;  
-		this.g = g;  
-		this.b = b;  
+		self->r = r;  
+		self->g = g;  
+		self->b = b;  
 	}  
 }
 ```
