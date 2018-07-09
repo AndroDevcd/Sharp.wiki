@@ -17,12 +17,10 @@ mod app;
   
 import std;  
   
-public class Application {  
-	public static def main(string[] args) : var  
-	{  
-		System.println("Hello, World");  
-	}
- }  
+def main(string[] args) : var  
+{  
+	System.println("Hello, World");  
+} 
   
 ```  
   
@@ -108,7 +106,7 @@ Character and string processing in Sharp uses Unicode encoding. The char type re
 The eight integral class types provide support for 8-bit, 16-bit, 32-bit, and 64-bit values in signed or unsigned form.  
 Sharp’s bool type is used to represent boolean values—values that are either true or false.  
   
-The following table summarizes Sharp’s numeric types.  
+The following table summarizes Sharp’s wrapped numeric types.  
 
 | Category          | Bits | Type   | Range/Precision                                        | 
 |-------------------|------|--------|--------------------------------------------------------| 
@@ -137,14 +135,11 @@ Sharp’s type system is semi-unified such that a value of any type can be treat
 ```javascript
 mod application;
 
-public class Start
-{  
-	public static def main(string[] args) : var {  
-		var i = 123;  
-		object o = i;  // Boxing  
-		var j = (int)o;  // Unboxing  
-	}  
-}
+def main(string[] args) : var {  
+	var i = 123;  
+	object o = i;  // Boxing  
+	var j = (int)o;  // Unboxing  
+} 
 ```
 
 When a value of a value type is converted to type object, an object instance, also called a “box,” is allocated to hold the value, and the value is copied into that box. Conversely, when an object reference is cast to a value type, a check is made that the referenced object is a box of the correct value type, and, if the cast succeeds, the value in the box is copied out, otherwise an exception will be thrown.
@@ -236,7 +231,7 @@ The following code snippets describe Sharp’s statements and provides an exampl
 #### Local variable decliration
 
 ```javascript
-static def main(string[] args) : var {
+def main(string[] args) : var {
 	var a;
 	var b = 2, c = 3;
 	a = 1;
@@ -248,8 +243,8 @@ static def main(string[] args) : var {
 #### Local constant declaration
 
 ```javascript
-static def main(string[] args) : var {
-	const var pi = 3.1415927f;
+def main(string[] args) : var {
+	const var pi = 3.1415927;
 	const var r = 25;
 	System.println(pi * r * r);
 	return 0;
@@ -259,7 +254,7 @@ static def main(string[] args) : var {
 #### Expression statement
 
 ```javascript
-static def main(string[] args) : var {
+def main(string[] args) : var {
 	var i;
 	i = 123;           // Expression statement
 	System.println(i); // Expression statement
@@ -278,7 +273,7 @@ enum PhoneBook
 	DAD = 312_276_4321
 };
 
-static def main(string[] args) : var {
+def main(string[] args) : var {
 	var i = (var)PhoneBook.MOM;
 	switch(i) {
 		case 911:
@@ -298,7 +293,7 @@ static def main(string[] args) : var {
 #### If statement
 
 ```javascript
-static def main(string[] args) : var {
+def main(string[] args) : var {
 	if (sizeof(args) == 0) {
 		System.println("No arguments");
 	}
@@ -312,7 +307,7 @@ static def main(string[] args) : var {
 #### While statement
 
 ```javascript
-static def main(string[] args) : var {
+def main(string[] args) : var {
 	var i = 0;
 	while (i < sizeof(args)) {
 		System.println(args[i]);
@@ -325,7 +320,7 @@ static def main(string[] args) : var {
 #### Do While statement
 
 ```javascript
-static def main(string[] args) : var {
+def main(string[] args) : var {
 	string s;
 	do {
 		s = System.readLine();
@@ -338,8 +333,8 @@ static def main(string[] args) : var {
 #### For statement
 
 ```javascript
-static def main(string[] args) : var {
-	for (int i = 0; i < sizeof(args); i++) {
+def main(string[] args) : var {
+	for (var i = 0; i < sizeof(args); i++) {
 		System.println(args[i]);
 	}
 	return 0;
@@ -349,7 +344,7 @@ static def main(string[] args) : var {
 #### Foreach statement
 
 ```javascript
-static def main(string[] args) : var {
+def main(string[] args) : var {
 	foreach (string s : args) {
 		System.println(s);
 	}
@@ -360,7 +355,7 @@ static def main(string[] args) : var {
 #### Break statement
 
 ```javascript
-static def main(string[] args) : var {
+def main(string[] args) : var {
 	while (true) {
 		string s = System.readLine();
 		if (s == null) break;
@@ -373,8 +368,8 @@ static def main(string[] args) : var {
 #### Continue statement
 
 ```javascript
-static def main(string[] args) : var {
-	for (int i = 0; i < sizeof(args); i++) {
+def main(string[] args) : var {
+	for (var i = 0; i < sizeof(args); i++) {
 		if (args[i].startsWith("/")) continue;
 		System.println(args[i]);
 	}
@@ -385,7 +380,7 @@ static def main(string[] args) : var {
 #### Goto statement
 
 ```javascript
-static def main(string[] args) : var {
+def main(string[] args) : var {
 	int i = 0;
 	goto check;
 	loop:
@@ -399,7 +394,7 @@ static def main(string[] args) : var {
 #### Return statement
 
 ```javascript
-static def add(int a, int b) : var {
+def add(var a, var b) : var {
 	return a + b;
 }
 
@@ -412,11 +407,11 @@ static def main(string[] args) : var {
 #### Throw/Try statement
 
 ```javascript
-static def divide(var x, var y) : var {
+def divide(var x, var y) : var {
 	if (y == 0) throw new DivideByZeroException();
 	return x / y;
 }
-static def main(string[] args) : var {
+def main(string[] args) : var {
 	try {
 		if (sizeof(args) != 2) {
 			throw new Exception("Two numbers required");
@@ -455,7 +450,7 @@ class Account
 #### Asm statement
 
 ```javascript
-public def setLastModifiedTime(File f, var time) : var {  
+def setLastModifiedTime(File f, var time) : var {  
     // native code here  
     var[] path = f.getAbsolutePath().toArray();  
     var result;  
@@ -513,6 +508,7 @@ The following table provides an overview of the kinds of members a class can con
 | Delegates    | Methods enforced by the class to dispatch events to its subscribers        | 
 | Operators    | Conversions and expression operators supported by the class                | 
 | Constructors | Actions required to initialize instances of the class or the class itself  | 
+| Function pointers | Pointers to functions in source code  								| 
 
 ### Accessibility
 
@@ -606,9 +602,9 @@ public class Color
 	private byte r, g, b;
 
 	public Color(byte r, byte g, byte b) {  
-		self->r = r;  
-		self->g = g;  
-		self->b = b;  
+		this.r = r;  
+		this.g = g;  
+		this.b = b;  
 	}  
 }
 ```
@@ -634,18 +630,18 @@ A reference parameter is used for directly modifying the value pointed to by the
 ```javascript
 mod app;
 
-class Application {
-	static def swap(int x, int y) {
-		int temp = new int(x);  
-		x = y;  
-		y = temp;
-	}
+import std;
+
+def swap(int x, int y) {
+	int temp = new int(x);  
+	x = y;  
+	y = temp;
+}
 		
-	public static def main(string[] args) : var  {
-		int i = 1, j = 2;
-		swap(i, j);
-		System.println("i = " + i + ", j = " + j); // output: i = 1, j = 1
-	}
+def main(string[] args) : var  {
+	int i = 1, j = 2;
+	swap(i, j);
+	System.println("i = " + i + ", j = " + j); // output: i = 1, j = 1
 }
 
 ```
@@ -677,17 +673,14 @@ mod app;
 
 import std;
 
-public class Application {
-	
-	public static def main(string[] args) : var {
-		var i = 9;
-		var j;
+def main(string[] args) : var {
+	var i = 9;
+	var j;
 		
-		System.println(j); // output: 0
-		for(; i > 0; i--) {
-			j = i+1;
-			System.println(j);
-		}
+	System.println(j); // output: 0
+	for(; i > 0; i--) {
+		j = i+1;
+		System.println(j);
 	}
 }
 
@@ -740,19 +733,16 @@ mod app;
 
 import std;
 
-public class Application
-{  
-	public static void Main() {  
-		Counter.setNextSerialNo(1000);
+def main(string[] args) : var {
+	Counter.setNextSerialNo(1000);
 
-		Counter c1 = new Counter();  
-		Counter c2 = new Counter();
+	Counter c1 = new Counter();  
+	Counter c2 = new Counter();
 
-		System.println(c1.getSerialNo());  // Outputs "1000"  
-		System.println(c2.getSerialNo());  // Outputs "1001"  
-		System.println(Counter.getNextSerialNo());  // Outputs "1002"  
-	}  
-}
+	System.println(c1.getSerialNo());  // Outputs "1000"  
+	System.println(c2.getSerialNo());  // Outputs "1001"  
+	System.println(Counter.getNextSerialNo());  // Outputs "1002"  
+} 
 ```
 
 Note that the setNextSerialNo and getNextSerialNo static methods are invoked on the class whereas the getSerialNo instance method is invoked on instances of the class.
@@ -766,42 +756,39 @@ mod app;
 
 import std;
 
-class Application
-{  
-	static def F() {  
-		System.println("F()");  
-	}
+def F() {  
+	System.println("F()");  
+}
 
-	static def F(object x) {  
-		System.println("F(object)");  
-	}
+def F(object x) {  
+	System.println("F(object)");  
+}
 
-	static def F(int x) {  
-		System.println("F(int)");  
-	}
+def F(int x) {  
+	System.println("F(int)");  
+}
 
-	static def F(var x) {  
-		System.println("F(double)");  
-	}
-	
-	static def F(var x, var y) {  
-		System.println("F(double, double)");  
-	}
+def F(var x) {  
+	System.println("F(var)");  
+}
 
-	static def main(string[] args) : var {  
-		int i = 0;
-		F();       // Invokes F()  
-		F(i);      // Invokes F(int)  
-		F(1.0);    // Invokes F(var)  
-		F("abc");  // Invokes F(object)  
-		F(1, 1);   // Invokes F(double, double) 
-	}
+def F(var x, var y) {  
+	System.println("F(var, var)");  
+}
+
+def main(string[] args) : var {  
+	int i = 0;
+	F();       // Invokes F()  
+	F(i);      // Invokes F(int)  
+	F(1.0);    // Invokes F(var)  
+	F("abc");  // Invokes F(object)  
+	F(1, 1);   // Invokes F(var, var) 
 }
 ```
 
 ### Other function members
 
-Members that contain executable code are collectively known as the function members of a class. The preceding section describes methods, which are the primary kind of function members. This section describes the other kinds of function members supported by Sharp: constructors, delegates, and operators.
+Members that contain executable code are collectively known as the function members of a class. The preceding section describes methods, which are the primary kind of function members. This section describes the other kinds of function members supported by Sharp: constructors, delegates, pointers, and operators.
 
 The following table shows a generic class called List<T>, which implements a growable list of objects. The class contains several examples of the most common kinds of function members.
 
@@ -871,7 +858,7 @@ public class List<T>
 
 ### Constructors
 
-Sharp only  supports **instance** constructors. An instance constructor is a member that implements the actions required to initialize an instance of a class. Classes with static field and members are initialized by the sharp runtime inside the standard library.
+A constructor is a member that implements the actions required to initialize an instance of a class. Classes with static field and members are initialized by the sharp runtime inside the standard library.
 
 A constructor is declared like a method with no return type and the same name as the containing class.
 
@@ -883,6 +870,48 @@ List<string> list2 = new List<string>(10);
 ```
 
 Unlike other members, instance constructors are not inherited, and a class has no instance constructors other than those actually declared in the class. If no instance constructor is supplied for a class, then an empty one with no parameters is automatically provided.
+
+### Function pointers
+
+A function pointer is a member that points to a function at runtime based on a certain signature. Function pointer are required to only reference static functions as it could be potentially dangerous calling a function with an incorrect instance member.
+
+Function pointers are declared in a similar fashion to delegates in the sense that function pointers do not have a method body.
+
+As with all other method types function pointers can be overloaded. Function pointers under the hood are considered to be the native type `var` so you have access limited to read only to use and pass the value around.
+
+Below is a representation of using function pointers
+
+```javascript
+
+fn ptr(string); // global pointer
+
+def foo(string message) {
+	System.println(message);
+}
+
+def main(string[] args) : var {
+	// ptr(""); bad! exception thrown
+	ptr = foo;
+	ptr("I called foo!"); // function pointers can be used just like methods
+	var addr = ptr;
+	System.println(" foo = " + addr); // example output: foo = 0
+}
+```
+
+Function pointers are a way to call functions when the function in question needs to be abstracted away from its owner. You can also use pointers as parameters as a way to pass function address around in order to call them later.
+
+```javascript
+
+fn ptr(string); // global pointer
+
+def printFunction(fn ptr(string[] args) : var, string message) {
+	System.println(message + ptr);
+}
+
+def main(string[] args) : var {
+	printFunction(main, "address to main is "); // example output: address to main is 1
+}
+```
 
 ### Delegates
 
@@ -899,23 +928,23 @@ mod app;
 
 import std;
 
-public class Application : IListUpdate 
+public class ListTracker : IListUpdate 
 {  
 	static var changeCount;
 
 	public def delegate::changed(List<string> lst) {  
 		changeCount++;  
 	}
-
-	public static def main(string[] args) : var {  
-		List<string> names = new List<string>();  
-		names.add(new Application());  
-		names.Add("Liz");  
-		names.Add("Martha");  
-		names.Add("Beth");  
-		System.println(changeCount);  // Outputs "3"  
-	}  
 }
+
+def main(string[] args) : var {  
+	List<string> names = new List<string>();  
+	names.add(new ListTracker());  
+	names.Add("Liz");  
+	names.Add("Martha");  
+	names.Add("Beth");  
+	System.println(changeCount);  // Outputs "3"  
+}  
 ```
 
 ### Operators
@@ -929,20 +958,17 @@ mod app;
 
 import std;
 
-public class Application
-{  
-	public static void main(string[] args) : var {  
-		List<int> a = new List<int>();  
-		a.Add(1);  
-		a.Add(2);  
-		List<int> b = new List<int>();  
-		b.Add(1);  
-		b.Add(2);  
-		System.println(a == b);  // Outputs "True"  
-		b.Add(3);  
-		System.println(a == b);  // Outputs "False"  
-	}  
-}
+def main(string[] args) : var {  
+	List<int> a = new List<int>();  
+	a.Add(1);  
+	a.Add(2);  
+	List<int> b = new List<int>();  
+	b.Add(1);  
+	b.Add(2);  
+	System.println(a == b);  // Outputs "True"  
+	b.Add(3);  
+	System.println(a == b);  // Outputs "False"  
+}  
 ```
 
 The first ``System.println`` outputs 1 because the two lists contain the same number of objects with the same values in the same order. Had ``List<T>`` not defined operator ==, the first ``System.println`` would have output 0 because a and b reference different ``List<int>`` instances.
@@ -960,18 +986,15 @@ mod app;
 
 import std;
 
-public class Application
-{  
-	public static void main(string[] args) : var {  
-		var[] a = new var[10];  
-		for (var i = 0; i < sizeof(a); i++) {  
-			a[i] = i * i;  
-		}  
-		for (var i = 0; i < sizeof(a); i++) {  
-			System.println("a[" + i + "] = {" + a[i] + "}");  
-		}  
+def main(string[] args) : var {  
+	var[] a = new var[10];  
+	for (var i = 0; i < sizeof(a); i++) {  
+		a[i] = i * i;  
 	}  
-}
+	for (var i = 0; i < sizeof(a); i++) {  
+		System.println("a[" + i + "] = {" + a[i] + "}");  
+	}  
+} 
 ```
 
 This example creates and operates on a single-dimensional array. Sharp currently does not support multi-dimensional arrays. 
@@ -1065,34 +1088,31 @@ enum Color
 	Blue  
 }
 
-public class Application
-{  
-	static def printColor(Color color) {  
-		switch (color) {  
-			case Color.Red:  
-				System.println("Red");  
-				break;  
-			case Color.Green:  
-				System.println("Green");  
-				break;  
-			case Color.Blue:  
-				System.println("Blue");  
-				break;  
-			default:  
-				System.println("Unknown color");  
-				break;  
-		}  
-	}
-
-	public static def main(string[] args) : var {  
-		Color c = Color.Red;  
-		printColor(c);  
-		printColor(Color.Blue);  
+def printColor(Color color) {  
+	switch (color) {  
+		case Color.Red:  
+			System.println("Red");  
+			break;  
+		case Color.Green:  
+			System.println("Green");  
+			break;  
+		case Color.Blue:  
+			System.println("Blue");  
+			break;  
+		default:  
+			System.println("Unknown color");  
+			break;  
 	}  
 }
+
+def main(string[] args) : var {  
+	Color c = Color.Red;  
+	printColor(c);  
+	printColor(Color.Blue);  
+}  
 ```
 
-Each enum type represents a static refrence to the class `Enum`. In order to assign an enum to a variable it must be explicitly casted to a var.
+Each enum type represents a static reference to the class `Enum`. In order to assign an enum to a variable it must be explicitly casted to a var.
 
 When an enum member declaration does not explicitly specify a value, the member is given the value zero (if it is the first member in the enum type) or the value of the textually preceding enum member plus one.
 
