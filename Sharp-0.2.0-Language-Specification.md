@@ -882,6 +882,9 @@ As with all other method types function pointers can be overloaded. Function poi
 Below is a representation of using function pointers
 
 ```javascript
+mod app;
+
+import std;
 
 fn ptr (string); // global pointer
 
@@ -901,8 +904,9 @@ def main(string[] args) : var {
 Function pointers are a way to call functions when the function in question needs to be abstracted away from its owner. You can also use pointers as parameters as a way to pass function address around in order to call them later.
 
 ```javascript
+mod app;
 
-fn ptr (string); // global pointer
+import std;
 
 def printFunction(fn ptr (string[] args) : var, string message) {
 	System.println(message + ptr);
