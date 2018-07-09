@@ -883,7 +883,7 @@ Below is a representation of using function pointers
 
 ```javascript
 
-fn ptr(string); // global pointer
+fn ptr (string); // global pointer
 
 def foo(string message) {
 	System.println(message);
@@ -902,9 +902,9 @@ Function pointers are a way to call functions when the function in question need
 
 ```javascript
 
-fn ptr(string); // global pointer
+fn ptr (string); // global pointer
 
-def printFunction(fn ptr(string[] args) : var, string message) {
+def printFunction(fn ptr (string[] args) : var, string message) {
 	System.println(message + ptr);
 }
 
