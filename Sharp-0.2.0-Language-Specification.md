@@ -27,19 +27,20 @@ def main(string[] args) : var
 Sharp source files must have the file extension .sharp. Assuming that the “Hello, World” program is stored in the file hello.sharp, the program can be compiled with the Sharp compiler using the command line  
   
 ```  
-sharpc hello.sharp -o hello  
+androdevcd:~/workspace/Sharp $ sharpc hello.sharp -o hello  
 ```  
   
 which produces an executable assembly named hello. The output produced by this application when it is run is  
   
 ```  
+androdevcd:~/workspace/Sharp $ sharp hello
 Hello, World  
 ```  
   
 The “Hello, World” program starts with a mod directive that states what module your application resides in. Modules provide a hierarchical means of organizing Sharp programs. Modules contain a multitude of different classes and interfaces--for example, the std module contains a number of classes, such as the System class referenced in the program, and a number of other classes, such as string and Array. A import directive that references a given module enables unqualified use of the classes that are members of that module. Because of the import directive, the program can use System.println as shorthand for System.cHandler.printData.  
   
 The Application class declared by the “Hello, World” program has a single member, the method named main. The main method is declared with the static modifier. While instance methods can reference a particular enclosing object instance using the keyword self, static methods operate without reference to a particular object. By convention, a static method named main serves as the entry point of your program.  
-The output of the program is produced by the println method of the System class in the std module. This class is provided by the standard Sharp Framework classes, which, by default, are automatically referenced by the Sharp compiler. Note that Sharp itself contains a separate runtime library nested inside the standard libraries to allow for your program to execute properly.  
+The output of the program is produced by the println method of the System class in the std module. This class is provided by the standard Sharp library classes, which, by default, are automatically referenced by the Sharp compiler. Note that Sharp itself contains a separate runtime library nested inside the standard libraries to allow for your program to execute properly.  
   
 ### Program Structure  
   
@@ -138,7 +139,7 @@ mod application;
 def main(string[] args) : var {  
 	var i = 123;  
 	object o = i;  // Boxing  
-	var j = (int)o;  // Unboxing  
+	var j = (var)o;  // Unboxing  
 } 
 ```
 
