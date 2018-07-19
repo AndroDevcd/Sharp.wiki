@@ -1175,8 +1175,8 @@ defines a while-statement to consist of the token **while**, followed by the tok
 
 When there is more than one possible expansion of a non-terminal symbol, the alternatives are listed on separate lines. For example, the example:
 
-&nbsp;&nbsp;&nbsp;&nbsp;*override-operator*
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*assign-expr*
+&nbsp;&nbsp;&nbsp;&nbsp;*override-operator* <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*assign-expr* <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '*'  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '/'  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '%'  
