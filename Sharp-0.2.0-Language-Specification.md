@@ -1124,7 +1124,7 @@ When an enum member declaration does not explicitly specify a value, the member 
 Enum values can be converted to integral values and vice versa using type casts. For example
 
 ```javascript
-var i = (var)Color.Blue;  // int i = 2;  
+var i = (var)Color.Blue;  // var i = 2;  
 ```
 
 Considering that enums are static references to the type class `Enum` any enum declared must be assigned to it respective value otherwise its default value will be null as shown below
@@ -1139,3 +1139,467 @@ try {
 c = Color.Red;
 System.println(c); // outputs: Red
 ```
+## Lexical Structure
+
+### Programs
+A Sharp program consists of one or more source files, known formally as **source modules**. A source file is an ordered sequence of Unicode characters. Source files typically have a one-to-one correspondence with files in a file system. Currently Sharp only supports UTF-8 encoding for processing of your source files.
+
+Conceptually speaking, a program is compiled using three steps:
+
+1. Lexical analysis, which converts a file's physical characters into a sequence of tokens.
+
+2. Syntactic analysis, which reads a stream of tokens and converts them into a tree of data.
+
+3. Semantic analysis, which translates the trees of data into executable code.
+
+### Grammar
+
+This specification presents the syntax of the Sharp programming language using two grammars. The lexical grammar defines how UTF-8 characters are combined to form line terminators, white space, comments, and tokens. The syntactic grammar defines how the tokens resulting from the lexical grammar are combined to form Sharp programs.
+
+### Grammar notation
+The lexical and syntactic grammars are presented using context free grammar representation. Each grammar representation defines a non-terminal symbol and the possible expansions of that non-terminal symbol into sequences of non-terminal or terminal symbols. In grammar notation, non-terminal symbols are shown in italic type, and terminal symbols are shown in regular font.
+
+The grammar presented below uses regular-expression like syntax to illustrate certain  behaviors on how the grammar is actually read by the syntactic analyzer. Below is a lost of that those symbols mean:
+
+- ``[]`` optinal
+- ``*`` 0 or more of required
+- ``+`` 1 or more of required
+- ``^`` any character
+
+The first line of a grammar production is the name of the non-terminal symbol being defined, followed by a colon and equals. Each successive indented line contains a possible expansion of the non-terminal given as a sequence of non-terminal or terminal symbols. For example, the grammar:
+
+&nbsp;&nbsp;&nbsp;&nbsp;*while-statement*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while ( *expression* ) { *statement+* }
+
+defines a while-statement to consist of the token **while**, followed by the token “(”, followed by an expression, followed by the token “)”, followed by the token "{", a statement and finally another "}".
+
+When there is more than one possible expansion of a non-terminal symbol, the alternatives are listed on separate lines. For example, the example:
+
+&nbsp;&nbsp;&nbsp;&nbsp;*override-operator*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*assign-expr*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '*'  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '/'  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '%'  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '+'  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '-'  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '++'  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '--'  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '='  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| '=='
+
+defines an **override-operator** to consist if an assign operator followed by a sequence of specific characters.
+Alternative grammar are divided with the "|" symbol to symbolize that this non-terminal symbol can have one of the grammar rules below it.
+
+
+### Lexical grammar
+
+The terminal symbols of the lexical grammar are the characters of the Unicode character set, and the lexical grammar specifies how characters are combined to form tokens, white space, and comments.
+
+Every source file in a Sharp program must conform to the input production of the lexical grammar.
+
+### Syntactc grammar
+
+The syntactic grammar of Sharp is presented in the chapters that follow this chapter. The terminal symbols of the syntactic grammar are the tokens defined by the lexical grammar, and the syntactic grammar specifies how tokens are combined to form Sharp abstract syntax trees.
+
+Every source file in a Sharp program must conform to the style of the syntactic grammar.
+
+### Lexical analysis
+
+Four basic elements make up the lexical structure of a Sharp source file: Line terminators, white space, comments, and tokens. Of these basic elements, only tokens are significant in the syntactic grammar of a Sharp program.
+
+The lexical processing of a Sharp source file consists of reducing the file into a sequence of tokens which becomes the input to the syntactic analysis (the parser). Line terminators, white space, and comments can serve to separate tokens, but otherwise these lexical elements have no impact on the syntactic structure of a Sharp program.
+
+When several lexical tokens match a sequence of characters in a source file, the lexical processing always forms the longest possible lexical element. For example, the character sequence // is processed as the beginning of a single-line comment because that lexical element is longer than a single / token.
+
+#### Line terminators
+
+Line terminators divide the characters of a Sharp source file into lines.
+
+new-line:  
+Carriage return character (0x000D)  
+Line feed character (0x000A)  
+Carriage return character (0x000D) followed by line feed character (0x000A)  
+
+A end of file character (0x000) is added to the end of the source file if that source file is non-empty and if the last character of the source file is not a carriage return (0x000D), or a line feed (0x000A).
+
+#### Comments
+
+Two forms of comments are supported: single-line comments and delimited comments. Single-line comments start with the characters ``//`` and extend to the end of the source line. Delimited comments start with the characters ``/*`` and end with the characters ``*/``. Delimited comments may span multiple lines.
+
+&nbsp;&nbsp;&nbsp;&nbsp;*comment*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*single-line-comment*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*delimited-comment*
+
+&nbsp;&nbsp;&nbsp;&nbsp;*single-line-comment*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// [ ^ ]
+
+&nbsp;&nbsp;&nbsp;&nbsp;*delimited-comment*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/* [ ^ ] */
+
+Comments do not nest. The character sequences ``/*`` and ``*/`` have no special meaning within a // comment, and the character sequences ``//`` and ``/*`` have no special meaning within a delimited comment.
+
+Comments are not processed within character and string literals.
+The example
+
+```javascript
+/*
+* simple "hello, world" program
+*/
+
+def main(string[] args) : var {
+	System.println("hello, world");
+}
+```
+
+includes a delimited comment.
+The example
+
+```javascript
+//
+// simple "hello, world" program
+//
+
+def main(string[] args) : var { // main metod must be main(string[]) : var {...}
+	System.println("hello, world");
+}
+```
+
+shows several single-line comments.
+
+#### Whitespace
+
+White space is defined as any character that includes the space character, as well as the horizontal tab character, the vertical tab character, and the form feed character.
+
+&nbsp;&nbsp;&nbsp;&nbsp;*whitespace*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Horizontal tab character (0x0009)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vertical tab character (0x000B)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Form feed character (0x000C)
+
+#### Tokens
+There are several kinds of tokens: identifiers, keywords, literals, operators, and punctuators. White space and comments are not tokens, though they act as separators for tokens.
+
+&nbsp;&nbsp;&nbsp;&nbsp;*token*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*identifier*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*keyword*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*integer-literal*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*char-literal*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*string-literal*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*operator-orpuncuator*
+
+#### Identifiers
+
+The rules for identifiers given in this section allows for characters and number to represent an identifier, except that underscore is allowed as an initial character (as is traditional in the C programming language).
+
+&nbsp;&nbsp;&nbsp;&nbsp;*identifier*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*qualified-identifier*
+
+&nbsp;&nbsp;&nbsp;&nbsp;*qualified-identifier*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*identifier-start* *identifier-tokens*
+
+&nbsp;&nbsp;&nbsp;&nbsp;*identifier-start*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[a-z]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[A-Z]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_
+
+&nbsp;&nbsp;&nbsp;&nbsp;*identifier-tokens*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``[a-z][A-Z][0-9]_``* inclusivley
+
+Examples of valid identifiers include “identifier1”, “_identifier2”, and “@if”.
+Two identifiers are considered the same if they are identical in the example
+
+```javascript
+def main(string[] args) : var {
+	string name = "dave";
+	var[] name = "john"; // compiler error duplicate identifier
+}
+```
+
+#### Keywords
+
+A keyword is an identifier-like sequence of characters that is reserved, and cannot be used as an identifier.
+
+&nbsp;&nbsp;&nbsp;&nbsp;*keyword*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*_int8*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*_int16*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*_int32*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*_int64*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*_uint8*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*_uint16*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*_uint32*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*_uint64*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*asm*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*base*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*break*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*catch*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*class*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*const*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*continue*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*default*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*delegate*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*do*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*else*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*enum*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*false*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*finally*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*fn*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*for*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*foreach*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*goto*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*if*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*import*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*interface*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*lock*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*mod*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*new*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*null*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*object*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*operator*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*private*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*protected*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*public*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*return*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*self*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*sizeof*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*static*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*switch*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*throw*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*true*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*try*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*var*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*while*
+
+#### Literals
+
+A literal is a source code representation of a value.
+
+&nbsp;&nbsp;&nbsp;&nbsp;*literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*bool-literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*integer-literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*char-literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*string-literal*  
+
+##### Boolean Literals
+
+There are two boolean literal values: true and false.
+
+&nbsp;&nbsp;&nbsp;&nbsp;*bool-literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*true*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*false*  
+
+##### Integer Literals
+
+Integer literals are used to write values of type var. Integer literals have two possible forms: decimal and hexadecimal. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;*integer-literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*number-literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*hex-literal*  
+
+&nbsp;&nbsp;&nbsp;&nbsp;*number-literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*qualified-digit** [ *.* *qualified-digit** *decimal-postfix* ]
+
+&nbsp;&nbsp;&nbsp;&nbsp;*decimal-postfix*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*e | E* [ + | - ] *qualified-digit**
+
+&nbsp;&nbsp;&nbsp;&nbsp;*qualified-digit*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*number-literal*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*_*
+
+&nbsp;&nbsp;&nbsp;&nbsp;*hex-literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*0x* *hex-digit**
+
+&nbsp;&nbsp;&nbsp;&nbsp;*hex-digit*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*qualified-digit*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*A*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*B*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*C*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*D*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*E*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*F*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*a*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*b*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*c*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*d*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*e*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*f*
+
+&nbsp;&nbsp;&nbsp;&nbsp;*number-literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*0* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*1* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*2* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*3* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*4* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*5* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*6* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*7* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*8* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*9* 
+
+Since Sharp only has the primitive type var there is no need to infer the type of digit we are processing.
+Numbers that are post-fixed with the literal ``e`` are considered to be direct literals that are calculated at compile-time. So if there is a literal 2e+6 that effectively evaluates to 2000000 and 2e-6 is 0.0000002 respectively.
+
+##### Character Literals
+
+A character literal represents a single character, and usually consists of a character in quotes, as in 'a'.
+
+&nbsp;&nbsp;&nbsp;&nbsp;*char-literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' *character* ' 
+
+&nbsp;&nbsp;&nbsp;&nbsp;*character*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*single-character* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\\ *escaped-character* 
+
+&nbsp;&nbsp;&nbsp;&nbsp;*single-character*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Any character except ``'`` (0x0027), \ (0x005C), and new-line-character
+
+&nbsp;&nbsp;&nbsp;&nbsp;*escaped-character*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*\\* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*n* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*t* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*b* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*'* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*"* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*a* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*0* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*v* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*r* 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*f* 
+
+A character that follows a backslash character (\) in a character literal must be one of the following characters: ``\, n, t, b, v, r, a, 0, f``. Otherwise it is ignored and passed to the string as a regular character.
+
+A simple escape sequence represents a Unicode character encoding, as described in the table below.
+
+| Escape sequence | Character name  | Unicode encoding | 
+|-----------------|-----------------|------------------| 
+| \'              | Single quote    | 0x0027           | 
+| \"              | Double quote    | 0x0022           | 
+| \\              | Backslash       | 0x005C           | 
+| \0              | Null            | 0x0000           | 
+| \a              | Alert           | 0x0007           | 
+| \b              | Backspace       | 0x0008           | 
+| \f              | Form feed       | 0x000C           | 
+| \n              | New line        | 0x000A           | 
+| \r              | Carriage return | 0x000D           | 
+| \t              | Horizontal tab  | 0x0009           | 
+| \v              | Vertical tab    | 0x000B           | 
+
+##### String Literals
+
+Sharp supports string literals that contain any sequence of processable readable and non-readable text in them except for newline.
+
+A string literal consists of zero or more characters enclosed in double quotes, as in "hello", and may include both simple escape sequences (such as \t for the tab character), and any other characters besides a single quote.
+
+&nbsp;&nbsp;&nbsp;&nbsp;*string-literal*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*string* 
+
+&nbsp;&nbsp;&nbsp;&nbsp;*string*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" *string-character* "
+
+&nbsp;&nbsp;&nbsp;&nbsp;*string-character*  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\\ *escaped-character*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*^* any other character besides "
+
+A character that follows a backslash character (\) in a string must be one of the following characters: ``\, n, t, b, v, r, ', a, 0, f``. Otherwise it is ignored and passed to the string as a regular character.
+The example
+
+```javascript
+string a = "hello, world";  // hello, world  
+string b = "hello \t world";  // hello world  
+
+string c = "Joe said \"Hello\" to me";  // Joe said "Hello" to me  
+
+string d = "\\\\server\\share\\file.txt";  // \\server\share\file.txt  
+
+string e = "one\r\ntwo\r\nthree";  
+```
+
+shows a variety of string literals.
+The native type of a string-literal is a var[].
+
+Each string literal results in a new string instance. When two or more string literals that refer to the same string literal, these string literals each hold their own unique instance. For instance, the output produced by
+
+```javascript
+def main(string[] args) : var [
+	object a = "hello";  
+	object b = "hello";  
+	System.println(a == b); // returns false
+	
+	string s1 = (var[])a;
+	string s2 = (var[])b;
+	System.println(s1 == s2); // returns true
+]
+```
+
+##### Operators and punctuators
+
+There are several kinds of operators and punctuators. Operators are used in expressions to describe operations involving one or more operands. For example, the expression a + b uses the + operator to add the two operands a and b. Punctuators are for grouping and separating.
+
+Operators and punctuators consist of
+```
+{  }  [  ]  (  )  .  ,  :  ;  
++  -  *  /  %  &  |  ^  !  ~  
+=  <  >  ?  #  ++  --  &&  ||  
+->  ==  !=  <=  >=  +=  -=  *=  /=  %=  
+&=  |=  ^=  << >>
+```
+
+## Basic Concepts
+
+### Application Startup
+
+A sharp executable that has an entry point is called an application. When an application is run, a new Sharp Virtual Machine is created. Several different instantiations of an application may exist on the same machine at the same time, and each has its own dedicated virtual space.
+
+The Sharp Virtual Machine enables application isolation by acting as the container for application state. The virtual machine acts as a container and boundary for the types defined in the application. Types loaded into one virtual machine are distinct from the same type loaded into another virtual machine, and instances of objects are not directly shared between virtual machines.
+
+Application startup occurs when the runtime environment calls a designated method, which is referred to as the application's entry point. This entry point method is always named main, and has three rules to be declared the entry point:
+
+```javascript
+mod app;
+// Entry point: 
+// must be called main
+// must have string[] single parameter
+// must return var
+def main(string[] args) : var {
+	return 0;
+}
+```
+
+As shown, the entry point must return var. This return value is used in application termination.
+
+The entry point must hold the parameter ``string[]``. When the entry point is called, the runtime environment creates and passes a string[] argument containing the command-line arguments that were specified when the application was started. If there were no arguments passed, the ``string[]`` argument will be null.
+
+The main method seen above represents a static method declared in whats called **global space** which means it can be accessed from anywhere. Global spaces will be covered in greater detail in later chapters.
+
+Since Sharp supports method overloading, a class or struct may contain multiple definitions of some method, provided each has a different signature. However, no other method declared in global space can be defined whose definition qualifies it to be used as an application entry point. Other overloaded versions of main are permitted, however, provided they have more than one parameter, or their only parameter is other than type ``string[]``.
+
+In Sharp, every method must be defined as a member of a class. Ordinarily, the declared accessibility of a method is determined by the access modifiers specified in its declaration, and similarly the declared accessibility of a type is determined by the access modifiers specified in its declaration. In order for a given method of a given type to be callable, both the type and the member must be accessible. However, the application entry point is a special case. Specifically, the execution environment can access the application's entry point regardless of its declared accessibility and regardless of the declared accessibility of its enclosing type declarations as it is defined in **global space**.
+
+In all other respects, entry point methods behave like those that are not entry points.
+
+### Application termination
+Application termination returns control to the runtime environment to successfully shutdown your application.
+
+The application’s entry point method returns a value which serves as the application's termination status code. The purpose of this code is to allow communication of success or failure to the runtime environment.
+
+At the end of the applications termination all objects allocated on the heap are destroyed.
+
+### Declarations
+
+Declarations in a Sharp program define the constituent elements of the program. Sharp programs are organized using modules, which can contain type declarations. Type declarations are used to define classes, interfaces, and enums. The kinds of members permitted in a type declaration depend on the form of the type declaration. For instance, class declarations can contain declarations for constants, fields, methods, delegates, operators, instance constructors, static constructors, and nested types.
+
+A declaration defines a name in the **declaration space** to which the declaration belongs. Except for overloaded members, it is a compile-time error to have two or more declarations that introduce members with the same name in a declaration space. It is never possible for a declaration space to contain different kinds of members with the same name. For example, a declaration space can never contain a field and a method by the same name.
+
+There are several different types of declaration spaces, as described in the following.
+
+- Within all source files of a program, member-declarations with no enclosing class or interface, are considered members of a single combined declaration space called the **global space**.
+
+- Each class, or interface declaration creates a new declaration space. Names are introduced into this declaration space through class-member-declarations,  interface-member-declarations, or type-parameters. Except for overloaded instance constructor declarations and static constructor declarations, a class cannot contain a member declaration with the same name as the class. A class, or interface permits the declaration of overloaded methods. Furthermore, a class permits the declaration of overloaded instance constructors and operators. For example, a class, or interface may contain multiple method declarations with the same name, provided these method declarations differ in their signature. Note that base classes do not contribute to the declaration space of a class, and base interfaces do not contribute to the declaration space of an interface. Thus, a derived class or interface is allowed to declare a member with the same name as an inherited member. Such a member is said to hide the inherited member.
+
+- Each enumeration declaration creates a new declaration space. Names are introduced into this declaration space through enum-member-declarations.
+
+- Each method declaration, operator declaration, instance constructor declaration and anonymous function creates a new declaration space called a local variable declaration space. Names are introduced into this declaration space through formal parameters (fixed-parameters and parameter-arrays) and type-parameters. The body of the function member, if any, is considered to be nested within the local variable declaration space. It is an error for a local variable declaration space and a nested local variable declaration space to contain elements with the same name. Thus, within a nested declaration space it is not possible to declare a local variable or constant with the same name as a local variable or constant in an enclosing declaration space. It is possible for two declaration spaces to contain elements with the same name as long as neither declaration space contains the other.
+
+- Each block  or switch-block  , as well as a _for_, _foreach_ and _using_ statement, creates a local variable declaration space for local variables and local constants . Names are introduced into this declaration space through local-variable-declarations  and local-constant-declarations. Note that blocks that occur as or within the body of a function member or anonymous function are nested within the local variable declaration space declared by those functions for their parameters. Thus it is an error to have e.g. a method with a local variable and a parameter of the same name.
+
+- Each block or switch-block creates a separate declaration space for labels. Names are introduced into this declaration space through labeled-statements, and the names are referenced through goto-statements. The label declaration space of a block includes any nested blocks. Thus, within a nested block it is not possible to declare a label with the same name as a label in an enclosing block.
+
+The textual order in which names are declared is generally of no significance. In particular, textual order is not significant for the declaration and use of namespaces, constants, methods, delegates, operators, instance constructors, static constructors, and types. Declaration order is significant in the following ways:

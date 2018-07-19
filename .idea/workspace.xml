@@ -12,7 +12,6 @@
     <list default="true" id="9c5d1433-3779-4b40-9ff6-0d263132dc38" name="Default" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md" beforeDir="false" afterPath="$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-log.txt" beforeDir="false" afterPath="$PROJECT_DIR$/cmake-build-debug/CMakeFiles/clion-log.txt" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/cmake-build-debug/" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -28,7 +27,7 @@
         <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
           <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
             <state split_layout="SPLIT">
-              <first_editor relative-caret-position="488">
+              <first_editor relative-caret-position="312">
                 <caret line="1141" lean-forward="true" selection-start-line="1141" selection-end-line="1141" />
               </first_editor>
               <second_editor />
@@ -58,16 +57,17 @@
     <packageJsonPaths />
   </component>
   <component name="ProjectFrameBounds" extendedState="6">
-    <option name="x" value="-8" />
-    <option name="y" value="-8" />
-    <option name="width" value="1936" />
-    <option name="height" value="1056" />
+    <option name="x" value="-73" />
+    <option name="y" value="-12" />
+    <option name="width" value="2420" />
+    <option name="height" value="1100" />
   </component>
   <component name="ProjectView">
     <navigator proportions="" version="1">
       <foldersAlwaysOnTop value="true" />
     </navigator>
     <panes>
+      <pane id="Scope" />
       <pane id="ProjectPane">
         <subPane>
           <expand>
@@ -79,7 +79,6 @@
           <select />
         </subPane>
       </pane>
-      <pane id="Scope" />
     </panes>
   </component>
   <component name="PropertiesComponent">
@@ -111,7 +110,9 @@
       <workItem from="1527524900123" duration="6636000" />
       <workItem from="1530896933410" duration="3768000" />
       <workItem from="1531168701883" duration="19000" />
-      <workItem from="1531239438255" duration="608000" />
+      <workItem from="1531239438255" duration="1233000" />
+      <workItem from="1531945180602" duration="635000" />
+      <workItem from="1532011714371" duration="1804000" />
     </task>
     <task id="LOCAL-00001" summary="updating wikki">
       <created>1527530111678</created>
@@ -162,20 +163,27 @@
       <option name="project" value="LOCAL" />
       <updated>1531155251278</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="small update 3">
+      <created>1531240753575</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1531240753575</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="12863000" />
+    <option name="totallyTimeSpent" value="15927000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="-8" y="-8" width="1936" height="1056" extended-state="6" />
     <editor active="true" />
     <layout>
-      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.23234984" />
+      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.29135934" />
       <window_info anchor="bottom" id="TODO" order="6" weight="0.3299285" />
       <window_info anchor="bottom" id="Tool Output" order="7" sideWeight="0.49578503" weight="0.32977587" />
-      <window_info active="true" anchor="bottom" id="CMake" order="11" visible="true" weight="0.32960895" />
+      <window_info active="true" anchor="bottom" id="CMake" order="11" visible="true" weight="0.43463686" />
       <window_info anchor="bottom" id="Event Log" order="8" side_tool="true" />
       <window_info anchor="bottom" id="ANTLR Preview" order="12" sideWeight="0.49789253" weight="0.32977587" />
       <window_info anchor="bottom" id="Run" order="2" weight="0.31460676" />
@@ -186,12 +194,12 @@
       <window_info id="Favorites" order="2" side_tool="true" />
       <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
+      <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
       <window_info anchor="right" id="Commander" order="0" weight="0.4" />
       <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
+      <window_info anchor="bottom" id="Message" order="0" />
       <window_info anchor="bottom" id="Find" order="1" weight="0.31460676" />
       <window_info anchor="bottom" id="Messages" order="7" weight="0.32890704" />
-      <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
-      <window_info anchor="bottom" id="Message" order="0" />
     </layout>
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -208,9 +216,30 @@
     <MESSAGE value="added function pointers" />
     <MESSAGE value="small update" />
     <MESSAGE value="small update 2" />
-    <option name="LAST_COMMIT_MESSAGE" value="small update 2" />
+    <MESSAGE value="small update 3" />
+    <option name="LAST_COMMIT_MESSAGE" value="small update 3" />
   </component>
   <component name="editorHistoryManager">
+    <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
+      <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
+        <state split_layout="SPLIT">
+          <first_editor relative-caret-position="19176">
+            <caret line="1128" lean-forward="true" selection-start-line="1128" selection-end-line="1128" />
+          </first_editor>
+          <second_editor />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
+      <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
+        <state split_layout="SPLIT">
+          <first_editor relative-caret-position="19397">
+            <caret line="1141" selection-start-line="1141" selection-end-line="1141" />
+          </first_editor>
+          <second_editor />
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
       <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
         <state split_layout="SPLIT">
@@ -274,7 +303,7 @@
     <entry file="file://$PROJECT_DIR$/Sharp-0.2.0-Language-Specification.md">
       <provider selected="true" editor-type-id="split-provider[text-editor;markdown-preview-editor]">
         <state split_layout="SPLIT">
-          <first_editor relative-caret-position="488">
+          <first_editor relative-caret-position="312">
             <caret line="1141" lean-forward="true" selection-start-line="1141" selection-end-line="1141" />
           </first_editor>
           <second_editor />
