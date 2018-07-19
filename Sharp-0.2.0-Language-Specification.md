@@ -1230,10 +1230,10 @@ Two forms of comments are supported: single-line comments and delimited comments
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*single-line-comment* <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*delimited-comment*
 
-&nbsp;&nbsp;&nbsp;&nbsp;*single-line-comment*
+&nbsp;&nbsp;&nbsp;&nbsp;*single-line-comment* <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// [ ^ ]
 
-&nbsp;&nbsp;&nbsp;&nbsp;*delimited-comment*
+&nbsp;&nbsp;&nbsp;&nbsp;*delimited-comment* <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/* [ ^ ] */
 
 Comments do not nest. The character sequences ``/*`` and ``*/`` have no special meaning within a // comment, and the character sequences ``//`` and ``/*`` have no special meaning within a delimited comment.
@@ -1395,7 +1395,7 @@ Integer literals are used to write values of type var. Integer literals have two
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*hex-literal*  
 
 &nbsp;&nbsp;&nbsp;&nbsp;*number-literal*  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*qualified-digit** `[ *.* *qualified-digit** *decimal-postfix* ]`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*qualified-digit** [ *.* *qualified-digit** *decimal-postfix* ]
 
 &nbsp;&nbsp;&nbsp;&nbsp;*decimal-postfix*  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*e | E* `[ + | - ]` *qualified-digit**
@@ -1495,7 +1495,7 @@ A string literal consists of zero or more characters enclosed in double quotes, 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" *string-character* "
 
 &nbsp;&nbsp;&nbsp;&nbsp;*string-character*  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\\ *escaped-character*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\\ *escaped-character* <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*^* any other character besides "
 
 A character that follows a backslash character (\) in a string must be one of the following characters: ``\, n, t, b, v, r, ', a, 0, f``. Otherwise it is ignored and passed to the string as a regular character.
